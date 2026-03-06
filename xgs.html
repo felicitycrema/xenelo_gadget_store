@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Xenelo Gadget Store</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/feather-icons"></script>
+
+<style>
+:root{
+--xenelo:#00A86B;
+--xenelo-dark:#0F172A;
+}
+</style>
+
+</head>
+
+<body class="bg-slate-100 font-sans">
+
+<!-- WhatsApp Bubble -->
+
+<a href="https://wa.me/27813520005"
+target="_blank"
+class="fixed bottom-20 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:scale-110 transition z-50">
+
+<i data-feather="message-circle"></i>
+
+</a>
+
+<!-- Sticky Buy Bar -->
+
+<div id="buyBar"
+class="hidden fixed bottom-0 left-0 right-0 bg-(--xenelo-dark) text-white text-center p-4 z-40 shadow-lg">
+
+<a id="scrollBuyLink" href="#" target="_blank" rel="noopener" class="font-bold">
+🔥 View Viral Gadget
+</a>
+
+</div>
+
+<div class="max-w-xl mx-auto p-5 pb-28">
+
+<p class="text-xs text-center text-gray-500 mb-4">
+As an Amazon Associate we earn from qualifying purchases.
+</p>
+
+<!-- Header -->
+
+<div class="bg-white rounded-2xl shadow-sm p-6 mb-8 text-center">
+
+<img 
+src="/xgsassets/xgslogo.jpg"
+alt="Xenelo Gadget Store"
+class="w-40 mx-auto mb-3 drop-shadow-lg cursor-pointer transition-all duration-300 hover:scale-110 hover:drop-shadow-[0_0_30px_rgba(0,168,107,0.9)]">
+
+<h1 class="text-xl font-semibold text-slate-800">
+Xenelo Gadget Store
+</h1>
+
+<p class="text-sm text-gray-500">
+Trending AI & Smart Tech Gadgets
+</p>
+
+</div>
+
+<!-- Featured Gadget -->
+
+<div id="featured-gadget" class="mb-8"></div>
+
+<!-- Viral Gadgets Grid -->
+
+<h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+<i data-feather="zap"></i>
+Viral Gadgets
+</h2>
+
+<div class="grid grid-cols-2 gap-4">
+
+<a href="https://amzn.to/40JPjpY" target="_blank">
+
+<div class="bg-white rounded-xl shadow hover:shadow-xl hover:scale-105 transition overflow-hidden">
+
+<img src="https://m.media-amazon.com/images/I/71-MSDeP34L._AC_UY218_.jpg"
+class="w-full h-32 object-cover">
+
+<div class="p-3">
+
+<p class="font-semibold text-sm">Mini Projector</p>
+
+<p class="text-(--xenelo) text-xs flex items-center gap-1">
+<i data-feather="shopping-cart"></i>
+Check Price
+</p>
+
+</div>
+
+</div>
+
+</a>
+
+<a href="https://amzn.to/4utpY1x" target="_blank">
+
+<div class="bg-white rounded-xl shadow hover:shadow-xl hover:scale-105 transition overflow-hidden">
+
+<img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df"
+class="w-full h-32 object-cover">
+
+<div class="p-3">
+
+<p class="font-semibold text-sm">AI Earbuds</p>
+
+<p class="text-(--xenelo-dark) text-xs flex items-center gap-1">
+<i data-feather="shopping-cart"></i>
+Check Price
+</p>
+
+</div>
+
+</div>
+
+</a>
+
+</div>
+
+<!-- Viral Gadget Feed -->
+
+<h2 class="text-xl font-bold mt-10 mb-4 flex items-center gap-2">
+<i data-feather="trending-up"></i>
+Trending Gadgets
+</h2>
+
+<div id="viral-products" class="grid grid-cols-2 gap-4"></div>
+
+<!-- Trending Today -->
+
+<h2 class="text-xl font-bold mt-10 mb-4 flex items-center gap-2">
+<i data-feather="bar-chart-2"></i>
+Trending Today
+</h2>
+
+<div id="trending-gadgets" class="space-y-4"></div>
+
+</div>
+
+<script>
+
+/* Featured gadgets */
+
+const gadgets=[
+
+{
+name:"🔥 AI Smart Glasses",
+desc:"Translate conversations and record life moments.",
+link:"https://amzn.to/40fIXyz"
+},
+
+{
+name:"Mini Portable Projector",
+desc:"Turn any wall into a cinema.",
+link:"https://amzn.to/40JPjpY"
+},
+
+{
+name:"AI Translation Earbuds",
+desc:"Understand languages instantly.",
+link:"https://amzn.to/4utpY1x"
+},
+
+{
+name:"Smart Ring Tracker",
+desc:"Track sleep and health metrics.",
+link:"https://amzn.to/4slXFzV"
+},
+
+{
+name:"Portable Monitor",
+desc:"Add a second screen anywhere.",
+link:"https://amzn.to/4rdgrsi"
+}
+
+]
+
+const day=new Date().getDate()
+const featured=gadgets[day % gadgets.length]
+
+document.getElementById("featured-gadget").innerHTML=`
+
+<a href="${featured.link}" target="_blank">
+
+<div class="bg-[var(--xenelo-dark)] text-white p-6 rounded-xl text-center shadow hover:scale-105 transition">
+
+<h2 class="text-xl font-bold mb-2">${featured.name}</h2>
+
+<p class="text-sm">${featured.desc}</p>
+
+<p class="mt-3 font-semibold">View on Amazon →</p>
+
+</div>
+
+</a>
+
+`
+
+document.getElementById("scrollBuyLink").href=featured.link
+
+
+/* Trending Today */
+
+let trendingHTML=""
+
+gadgets.slice(1,4).forEach((g,i)=>{
+
+trendingHTML+=`
+
+<a href="${g.link}" target="_blank">
+
+<div class="bg-white p-4 rounded-xl shadow hover:shadow-xl transition">
+
+${i===0 ? '<span class="text-xs bg-red-500 text-white px-2 py-1 rounded mb-1 inline-block">🔥 Viral Today</span>' : ''}
+
+<h3 class="font-semibold">${g.name}</h3>
+
+<p class="text-(--xenelo-dark) text-sm mt-1">View Product →</p>
+
+</div>
+
+</a>
+
+`
+
+})
+
+document.getElementById("trending-gadgets").innerHTML=trendingHTML
+
+
+/* Viral Gadget Feed */
+
+const productFeed=[
+
+{
+name:"AI Smart Glasses",
+image:"https://m.media-amazon.com/images/I/61XyZuAsZLL._AC_UY218_.jpg",
+link:"https://amzn.to/40fIXyz",
+price:"$89.99",
+rating:"4.5"
+},
+
+{
+name:"Mini Portable Projector",
+image:"https://m.media-amazon.com/images/I/61kRNDZh8UL._AC_UY218_.jpg",
+link:"https://amzn.to/40JPjpY",
+price:"$79.99",
+rating:"4.4"
+},
+
+{
+name:"AI Translation Earbuds",
+image:"https://m.media-amazon.com/images/I/71P-sBHmJFL._AC_UY218_.jpg",
+link:"https://amzn.to/4utpY1x",
+price:"$129.99",
+rating:"4.6"
+},
+
+{
+name:"Smart Ring",
+image:"https://m.media-amazon.com/images/I/61EBtdehjYL._AC_UL320_.jpg",
+link:"https://amzn.to/4slXFzV",
+price:"$59.99",
+rating:"4.3"
+},
+
+{
+name:"Portable Monitor",
+image:"https://images.unsplash.com/photo-1602080858428-57174f9431cf",
+link:"https://amzn.to/4rdgrsi",
+price:"$169.99",
+rating:"4.5"
+}
+
+]
+
+function loadProducts(){
+
+let seed=new Date().getDate()
+
+productFeed.sort(()=>{
+return 0.5-Math.sin(seed++)
+})
+
+let html=""
+
+productFeed.forEach((p,i)=>{
+
+html+=`
+
+<a href="${p.link}" target="_blank">
+
+<div class="bg-white rounded-xl shadow hover:shadow-xl hover:scale-105 transition overflow-hidden">
+
+<img src="${p.image}" class="w-full h-32 object-cover">
+
+<div class="p-3">
+
+${i===0 ? '<span class="text-xs bg-red-500 text-white px-2 py-1 rounded mb-1 inline-block">🔥 Viral</span>' : ''}
+
+<p class="font-semibold text-sm">${p.name}</p>
+
+<div class="flex items-center justify-between mt-2">
+
+<span class="text-[var(--xenelo-dark)] font-bold text-sm">
+${p.price}
+</span>
+
+<span class="text-yellow-500 text-xs">
+⭐ ${p.rating}
+</span>
+
+</div>
+
+<p class="text-[var(--xenelo-dark)] text-xs mt-2">
+View on Amazon →
+</p>
+
+</div>
+
+</div>
+
+</a>
+
+`
+
+})
+
+document.getElementById("viral-products").innerHTML=html
+
+feather.replace()
+
+}
+
+loadProducts()
+
+
+/* Sticky Bar */
+
+window.addEventListener("scroll",()=>{
+
+if(window.scrollY>300){
+document.getElementById("buyBar").classList.remove("hidden")
+}
+
+})
+
+feather.replace()
+
+</script>
+
+</body>
+</html>
